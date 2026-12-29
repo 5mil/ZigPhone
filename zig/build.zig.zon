@@ -1,0 +1,16 @@
+.{
+    .name = .zigline_cx,
+    .version = "1.0.0",
+    .minimum_zig_version = "0.14.0",
+    .dependencies = .{
+        // Optional native UI dependencies (uncomment & fetch hashes to enable -Denable-raylib=true):
+        // zig fetch --save https://github.com/Not-Nik/raylib-zig/archive/devel.tar.gz
+        // zig fetch --save https://github.com/hexops/mach/archive/main.tar.gz
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "core",
+        "clients",
+    },
+}

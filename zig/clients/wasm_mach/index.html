@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zigline WASM Client (Mach / WebGPU Host)</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0b0f17;
+        color: #f1f5f9;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        padding: 24px;
+      }
+      button {
+        background: #f59e0b;
+        color: #0b0f17;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 4px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-right: 8px;
+      }
+      pre {
+        background: #111827;
+        border: 1px solid #1f2937;
+        padding: 16px;
+        border-radius: 6px;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Zigline WebAssembly Runtime</h1>
+    <p>Loads <code>zigline_web.wasm</code> and bridges live events from <code>/ws</code>.</p>
+    <div>
+      <button data-dtmf="1">DTMF 1 (Support)</button>
+      <button data-dtmf="2">DTMF 2 (Billing)</button>
+      <button data-dtmf="3">DTMF 3 (Outage SMS)</button>
+    </div>
+    <pre id="out">Initializing WASM host...</pre>
+    <script type="module" src="./host.js"></script>
+  </body>
+</html>

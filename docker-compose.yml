@@ -1,0 +1,17 @@
+services:
+  zigline-gateway:
+    build: .
+    container_name: zigline-gateway
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - ZIGLINE_DATA_DIR=/app/data
+      - ZIGLINE_API_TOKEN=${ZIGLINE_API_TOKEN:-}
+    volumes:
+      - zigline_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  zigline_data:

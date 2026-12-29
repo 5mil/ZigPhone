@@ -1,0 +1,63 @@
+name: Build & Test All Environments
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  web_and_gateway:
+    name: Web Console & Gateway Server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: npm install
+      - name: Type-check
+        run: npm run lint
+      - name: Build production web & server bundle
+        run: npm run build
+      - name: Upload gateway artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: zigline-web-gateway
+          path: |
+            dist/
+            server.js
+            package.json
+
+  zig_core_and_targets:
+    name: Zig Core Tests & Cross-Target Builds
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: goto-bus-stop/setup-zig@v2
+        with:
+          version: 0.14.0
+      - name: Run shared Zig core unit tests
+        working-directory: zig
+        run: zig build test
+      - name: Build Windows Desktop client (x86_64)
+        working-directory: zig
+        run: zig build -Dtarget=x86_64-windows-gnu -Doptimize=ReleaseFast
+      - name: Build WebAssembly module (Mach host)
+        working-directory: zig
+        run: zig build -Dtarget=wasm32-freestanding -Dwasm-backend=mach_webgpu -Doptimize=ReleaseSmall
+      - name: Build Android ARM64 shared library
+        working-directory: zig
+        run: zig build -Dtarget=aarch64-linux-android -Doptimize=ReleaseSafe
+      - name: Upload cross-compiled Zig artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: zigline-native-targets
+          path: |
+            zig/zig-out/
+            zig/clients/wasm_mach/index.html
+            zig/clients/wasm_mach/host.js

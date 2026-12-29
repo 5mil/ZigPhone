@@ -6,3 +6,9 @@ coverage/
 *.log
 .env*
 !.env.example
+server.js
+data/
+zig/zig-out/
+zig/.zig-cache/
+zig/clients/android_ndk/.gradle/
+zig/clients/android_ndk/build/

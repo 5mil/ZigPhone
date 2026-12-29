@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Zigline",
+  "description": "High-density omnichannel contact center console and multi-target Zig bundle studio for Windows (Raylib), WebAssembly (Mach), and Android.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
